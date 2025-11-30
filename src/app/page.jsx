@@ -1,5 +1,8 @@
+import Complete from '../components/Complete';
 import { connectDB } from '../utils/db';
 import Habit from '../models/Habit';
+import HabitCard from '../components/HabitCard';
+import NewHabitBtn from '../components/NewHabit-btn';
 
  const loadHabits = () => {
    connectDB()
@@ -12,14 +15,14 @@ const habits = await loadHabits()
  console.log(habits)
   return (
    <div>
+    <NewHabitBtn />
+     <Complete />
     {
-      habits.map(habit => {
-        <div key={habit._id}>
-          <h1>{habit.title}</h1>
-          <p>{habit.description}</p>
-        </div>
-      })
+      habits.map(habit => (
+       <HabitCard  key={habit} habit={habit}/>
+      ))
     }
+   
    </div>
   );
 }
